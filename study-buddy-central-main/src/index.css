@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Caveat:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 40% 97%;
+    --foreground: 220 30% 12%;
+
+    --card: 42 35% 94%;
+    --card-foreground: 220 30% 12%;
+
+    --popover: 42 40% 97%;
+    --popover-foreground: 220 30% 12%;
+
+    --primary: 38 70% 45%;
+    --primary-foreground: 42 40% 97%;
+
+    --secondary: 40 30% 90%;
+    --secondary-foreground: 220 30% 12%;
+
+    --muted: 40 20% 92%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 38 85% 50%;
+    --accent-foreground: 42 40% 97%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 42 40% 97%;
+
+    --border: 38 25% 85%;
+    --input: 38 25% 85%;
+    --ring: 38 70% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 42 35% 94%;
+    --sidebar-foreground: 220 30% 12%;
+    --sidebar-primary: 38 70% 45%;
+    --sidebar-primary-foreground: 42 40% 97%;
+    --sidebar-accent: 40 30% 90%;
+    --sidebar-accent-foreground: 220 30% 12%;
+    --sidebar-border: 38 25% 85%;
+    --sidebar-ring: 38 70% 45%;
+
+    --success: 145 60% 40%;
+    --success-foreground: 42 40% 97%;
+
+    --highlight-yellow: 48 95% 76%;
+    --highlight-green: 140 60% 78%;
+    --highlight-pink: 340 80% 85%;
+    --highlight-blue: 210 80% 82%;
+
+    --font-display: 'Instrument Serif', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-handwriting: 'Caveat', cursive;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 40 20% 92%;
+    --card: 220 25% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 220 25% 10%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 38 65% 55%;
+    --primary-foreground: 220 25% 8%;
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 38 75% 55%;
+    --accent-foreground: 220 25% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 20% 92%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 38 65% 55%;
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 38 65% 55%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 220 20% 18%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 38 65% 55%;
+    --success: 145 60% 40%;
+    --success-foreground: 40 33% 97%;
+
+    --highlight-yellow: 48 80% 35%;
+    --highlight-green: 140 50% 30%;
+    --highlight-pink: 340 60% 40%;
+    --highlight-blue: 210 60% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Glassy button effect for dark mode */
+.dark .btn-glass {
+  background: linear-gradient(
+    135deg,
+    hsl(220 25% 18% / 0.6),
+    hsl(220 25% 25% / 0.3)
+  );
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(38 65% 55% / 0.2);
+  box-shadow: 
+    0 4px 16px hsl(0 0% 0% / 0.2),
+    inset 0 1px 0 hsl(38 65% 55% / 0.1);
+  transition: all 0.2s ease;
+}
+
+.dark .btn-glass:hover {
+  background: linear-gradient(
+    135deg,
+    hsl(220 25% 20% / 0.7),
+    hsl(220 25% 28% / 0.4)
+  );
+  border-color: hsl(38 65% 55% / 0.35);
+  box-shadow: 
+    0 6px 20px hsl(0 0% 0% / 0.3),
+    inset 0 1px 0 hsl(38 65% 55% / 0.15);
+}
+
+/* Notebook page styling */
+.notebook-page {
+  background: linear-gradient(
+    to bottom,
+    transparent 31px,
+    hsl(var(--border) / 0.4) 31px,
+    hsl(var(--border) / 0.4) 32px,
+    transparent 32px
+  );
+  background-size: 100% 32px;
+  padding-left: 3.5rem;
+  position: relative;
+}
+
+.notebook-page::before {
+  content: '';
+  position: absolute;
+  left: 3rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: hsl(0 60% 70% / 0.4);
+}
+
+/* Handwriting style */
+.handwriting {
+  font-family: var(--font-handwriting);
+  font-size: 1.25rem;
+  line-height: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.handwriting h1, .handwriting h2, .handwriting h3 {
+  font-family: var(--font-handwriting);
+  font-weight: 700;
+}
+
+.handwriting h1 { font-size: 2rem; }
+.handwriting h2 { font-size: 1.65rem; }
+.handwriting h3 { font-size: 1.4rem; }
+
+/* Highlight styles for important content */
+.highlight-yellow {
+  background: hsl(var(--highlight-yellow) / 0.5);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.highlight-green {
+  background: hsl(var(--highlight-green) / 0.5);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.highlight-pink {
+  background: hsl(var(--highlight-pink) / 0.5);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.highlight-blue {
+  background: hsl(var(--highlight-blue) / 0.5);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
